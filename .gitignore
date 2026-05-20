@@ -1,0 +1,88 @@
+# =============================================================
+# .gitignore — Village Economic Growth Intelligence
+# =============================================================
+# Strategy:
+#   IGNORE  → large raw data, venv, caches, scratch files
+#   TRACK   → all code, key outputs, curated processed data
+# =============================================================
+
+# ── Python ────────────────────────────────────────────────────
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Jupyter ───────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── Environment & secrets ────────────────────────────────────
+.env
+*.env
+.earthengine/              # GEE auth tokens — never commit
+credentials.json
+
+# ── OS / IDE ─────────────────────────────────────────────────
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db
+
+# =============================================================
+# DATA — Large files that must NOT be pushed
+# =============================================================
+
+# Raw data — 523 MB total (download instructions in README)
+#   - gadm41_IND.gpkg       : 50 MB  → https://gadm.org
+#   - gadm41_IND_3.json     :  8 MB  → same source
+#   - districtwise_data/pdfs: ~470 MB NFHS-5 district PDFs
+data/raw/
+
+# Intermediate pipeline scratch files
+*_gee_checkpoint.csv
+*_checkpoint.csv
+
+# master_dataset.csv — 608 KB, fully reproducible by running:
+#   python src/pipeline.py  (~30 min)
+data/processed/master_dataset.csv
+
+# Large raster formats (if any are ever added)
+*.tif
+*.tiff
+*.hdf
+*.h5
+*.nc
+*.gpkg
+*.geojson
+
+# =============================================================
+# WHAT IS TRACKED (explicitly kept)
+# =============================================================
+# These overrides ensure important small files ARE committed
+# even if their parent folder pattern would match above.
+
+# Curated NFHS-5 processed data (68 KB — hard to re-derive)
+!data/processed/nfhs5_processed.csv
+
+# Main deliverables — the assignment outputs
+!data/output/top_100_subdistricts.csv   # 32 KB ⭐ key output
+!data/output/all_ranked.csv             # 732 KB full ranked list
+
+# Keep folder structure for README reproducibility
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/output/.gitkeep
+!outputs/.gitkeep
+!outputs/charts/.gitkeep
+
+# =============================================================
+# DOCS / PRESENTATION (private, not for public repo)
+# =============================================================
+.docs/
+presentation/presentation/*
